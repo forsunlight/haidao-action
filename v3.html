@@ -42,10 +42,8 @@ function addBuilding(x,z,w,d,h,tower=false){
   }
   if(tower&&floor>0)box(world,w+.08,.12,d+.08,palette.metal,x,yy+1.1,z);
  }
- let hatchW,hatchD,hatchZ0,hatchZ1,hatchX;
  if(tower){
   const coreW=Math.min(4.8,w*.42),coreD=d-4.0,z0=z-coreD/2+1,z1=z+coreD/2-1;
-  hatchW=coreW;hatchD=coreD;hatchZ0=z0;hatchZ1=z1;hatchX=x;
   const sideW=(w-coreW)/2-.25,endD=(d-coreD)/2-.2;
   for(let level=1;level<floors;level++){
    const fy=level*floorH;
@@ -83,7 +81,6 @@ function addBuilding(x,z,w,d,h,tower=false){
  }else{
   const run=Math.min(d-2.2,5.4),stepCount=8,baseX=x-w*.24;
   const startZ=z+d/2-1,endZ=startZ-run,centerZ=(startZ+endZ)/2,hatchW=1.8,hatchD=run+1.4;
-  hatchX=baseX;hatchW=hatchW;hatchD=hatchD;hatchZ0=centerZ-hatchD/2;hatchZ1=centerZ+hatchD/2;
   ramps.push({x0:baseX,z0:startZ,x1:baseX,z1:endZ,width:1.15,baseY:0,topY:roofY});
   for(let n=0;n<stepCount;n++){
    const t=(n+.5)/stepCount,sz=mix(startZ,endZ,t),sy=(n+1)*roofY/stepCount;
