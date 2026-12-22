@@ -1,6 +1,6 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>海岛行动 3D · 写实光影版</title><style>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>海岛行动 3D · 写实环境增强版</title><style>
 *{box-sizing:border-box}body{margin:0;overflow:hidden;background:#142b36;color:#fff;font:15px system-ui}#stage{position:fixed;inset:0;touch-action:none}canvas{display:block}#hud{position:fixed;top:12px;left:12px;right:12px;pointer-events:none;display:flex;justify-content:space-between;align-items:flex-start;gap:8px}#status,#stats{background:#10232cdd;border:1px solid #ffffff30;padding:12px;border-radius:8px;line-height:1.6}#status{max-width:60%}#cross{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);font-size:25px;pointer-events:none;text-shadow:0 1px 3px #000}button,a{font:inherit;color:#fff;background:#294b58;border:1px solid #96b5bc66;border-radius:8px;padding:12px;text-decoration:none;touch-action:none;user-select:none;cursor:pointer}button:active{background:#c9a65a;color:#172c33}#controls{position:fixed;bottom:12px;left:12px;right:12px;display:flex;justify-content:space-between;gap:8px;pointer-events:none}#controls>div{pointer-events:auto;display:flex;gap:5px;flex-wrap:wrap;max-width:54%}#controls button{min-width:48px;min-height:44px;background:#19323bd9}#move{width:152px;display:grid!important;grid-template-columns:repeat(3,1fr)}#move .up{grid-column:2}#move .left{grid-column:1;grid-row:2}#move .down{grid-column:2;grid-row:2}#move .right{grid-column:3;grid-row:2}#menu{position:fixed;inset:0;display:grid;place-items:center;background:linear-gradient(120deg,#0c212ce8,#163d4577);padding:16px;z-index:5}#menu[hidden]{display:none}#panel{width:min(490px,100%);background:#142b34ef;border:1px solid #8eaeae;padding:24px;border-radius:14px;max-height:95vh;overflow:auto}h1{font-size:34px;margin:0;color:#e8c98a}p{line-height:1.6;color:#c5d6d6}#panel button{display:block;width:100%;margin:8px 0;background:#c9a65a;color:#172b32;font-weight:bold}#panel button:disabled{opacity:.5}#panel a{display:block;margin-top:8px;text-align:center}#feedback{position:fixed;left:50%;top:38%;transform:translateX(-50%);font-size:22px;font-weight:bold;color:#ffe9ad;text-shadow:0 2px 6px #000;pointer-events:none}#map{width:110px;height:110px;background:#193d50;border:1px solid #ccd8db;border-radius:8px}#hp{height:6px;background:#6cce95;border-radius:3px;margin-top:5px}#hint{position:fixed;bottom:120px;left:50%;transform:translateX(-50%);text-align:center;pointer-events:none;color:#fff;text-shadow:0 1px 4px #000;font-size:12px}@media(pointer:fine){#controls{opacity:.72}}@media(max-height:500px){#controls button{padding:7px;min-height:38px;min-width:38px}#move{width:126px}#hint{display:none}#status,#stats{padding:6px;font-size:12px}#map{width:75px;height:75px}}
-</style></head><body><div id="stage"></div><div id="hud"><div id="status">加载3D引擎…</div><div><canvas id="map" width="120" height="120"></canvas><div id="stats"></div></div></div><div id="cross">+</div><div id="feedback"></div><div id="hint">WASD 移动 · 拖动视角 · 空格跳伞/跳跃 · 左键攻击 · R 换弹 · C 蹲 · Z 趴 · 沿外侧楼梯上屋顶</div><div id="controls"><div id="move"><button class="up" data-k="w">▲</button><button class="left" data-k="a">◀</button><button class="down" data-k="s">▼</button><button class="right" data-k="d">▶</button></div><div><button data-k="jump">跳伞 / 跳跃</button><button data-k="attack">攻击</button><button data-k="aim">瞄准</button><button data-k="reload">换弹</button><button data-k="crouch">蹲</button><button data-k="prone">趴</button><button data-k="pick">拾取</button><button data-k="swap">换武器</button><button data-k="guard">格挡</button><button data-k="exit">菜单</button></div></div><div id="menu"><div id="panel"><h1>海岛行动 3D</h1><p id="menuText">3.1 写实光影版 · 自然天空、地表纹理、建筑细节</p><button id="battle" disabled>海岛生存</button><button id="arena" disabled>近战竞技场</button><a href="./index.html">返回旧版 2.0</a><p id="loading">正在加载引擎，需要联网。旧版保持不变。</p></div></div>
+</style></head><body><div id="stage"></div><div id="hud"><div id="status">加载3D引擎…</div><div><canvas id="map" width="120" height="120"></canvas><div id="stats"></div></div></div><div id="cross">+</div><div id="feedback"></div><div id="hint">WASD 移动 · 拖动视角 · 空格跳伞/跳跃 · 左键攻击 · R 换弹 · C 蹲 · Z 趴 · 沿外侧楼梯上屋顶</div><div id="controls"><div id="move"><button class="up" data-k="w">▲</button><button class="left" data-k="a">◀</button><button class="down" data-k="s">▼</button><button class="right" data-k="d">▶</button></div><div><button data-k="jump">跳伞 / 跳跃</button><button data-k="attack">攻击</button><button data-k="aim">瞄准</button><button data-k="reload">换弹</button><button data-k="crouch">蹲</button><button data-k="prone">趴</button><button data-k="pick">拾取</button><button data-k="swap">换武器</button><button data-k="guard">格挡</button><button data-k="exit">菜单</button></div></div><div id="menu"><div id="panel"><h1>海岛行动 3D</h1><p id="menuText">3.2 写实环境增强版 · 迷彩装备、玻璃幕墙、自然植被、动态海面</p><button id="battle" disabled>海岛生存</button><button id="arena" disabled>近战竞技场</button><a href="./index.html">返回旧版 2.0</a><p id="loading">正在加载引擎，需要联网。旧版保持不变。</p></div></div>
 <script type="module">
 const $=id=>document.getElementById(id);
 let T;try{T=await import('https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js')}catch(e){$('loading').textContent='3D引擎加载失败，请检查网络或返回旧版。';throw e}
@@ -24,6 +24,17 @@ palette.metal.metalness=.45;palette.metal.roughness=.38;palette.water.color.set(
 const skyCanvas=document.createElement('canvas');skyCanvas.width=512;skyCanvas.height=256;const sk=skyCanvas.getContext('2d'),grad=sk.createLinearGradient(0,0,0,256);grad.addColorStop(0,'#487eaf');grad.addColorStop(.55,'#a4c7df');grad.addColorStop(1,'#e4e6d9');sk.fillStyle=grad;sk.fillRect(0,0,512,256);
 for(let i=0;i<26;i++){let x=(i*173)%512,y=35+(i*29)%80;let g=sk.createRadialGradient(x,y,0,x,y,32);g.addColorStop(0,'rgba(255,255,255,.55)');g.addColorStop(1,'rgba(255,255,255,0)');sk.fillStyle=g;sk.save();sk.translate(x,y);sk.scale(1.7,.45);sk.translate(-x,-y);sk.fillRect(x-32,y-32,64,64);sk.restore()}
 const skyTex=new T.CanvasTexture(skyCanvas);skyTex.colorSpace=T.SRGBColorSpace;skyTex.mapping=T.EquirectangularReflectionMapping;scene.background=skyTex;
+const glass=new T.MeshStandardMaterial({color:0x53788c,metalness:.25,roughness:.19,envMap:skyTex,envMapIntensity:.85});
+const frameMat=mat(0x454b4d),barkMat=mat(0x635043);
+const foliageMats=[mat(0x465b32),mat(0x536a3a),mat(0x647747)];
+const camoCanvas=document.createElement('canvas');camoCanvas.width=camoCanvas.height=256;
+const cx=camoCanvas.getContext('2d');cx.fillStyle='#9c9b7a';cx.fillRect(0,0,256,256);
+let cs=87321;function cr(){cs=(cs*1664525+1013904223)>>>0;return cs/4294967296}
+for(let i=0;i<180;i++){cx.fillStyle=['#68705a','#454a3d','#b0aa8f','#777c62'][i%4];const x=cr()*256,y=cr()*256;cx.beginPath();for(let j=0;j<9;j++){const a=j*Math.PI*2/9,r=7+cr()*18;const px=x+Math.cos(a)*r,py=y+Math.sin(a)*r*.65;j?cx.lineTo(px,py):cx.moveTo(px,py)}cx.closePath();cx.fill()}
+const camo=new T.CanvasTexture(camoCanvas);camo.colorSpace=T.SRGBColorSpace;camo.wrapS=camo.wrapT=T.RepeatWrapping;camo.repeat.set(2,2);
+const waterCanvas=document.createElement('canvas');waterCanvas.width=waterCanvas.height=128;const wc=waterCanvas.getContext('2d');
+const wi=wc.createImageData(128,128);for(let y=0;y<128;y++)for(let x=0;x<128;x++){let q=Math.sin(x*.29+Math.sin(y*.12)*3)+Math.sin(y*.42+x*.09);let i=(y*128+x)*4;wi.data[i]=70+q*18;wi.data[i+1]=130+q*19;wi.data[i+2]=155+q*18;wi.data[i+3]=255}wc.putImageData(wi,0,0);
+const waterTex=new T.CanvasTexture(waterCanvas);waterTex.colorSpace=T.SRGBColorSpace;waterTex.wrapS=waterTex.wrapT=T.RepeatWrapping;waterTex.repeat.set(180,180);palette.water.map=waterTex;palette.water.color.set(0xd0e5e9);palette.water.envMap=skyTex;palette.water.envMapIntensity=.4;
 function mesh(geo,m,parent,x=0,y=0,z=0){let a=new T.Mesh(geo,m);a.position.set(x,y,z);a.castShadow=true;a.receiveShadow=true;parent.add(a);return a}
 function box(p,w,h,d,m,x=0,y=0,z=0){return mesh(new T.BoxGeometry(w,h,d),m,p,x,y,z)}
 function sphere(p,r,m,x,y,z){return mesh(new T.SphereGeometry(r,12,8),m,p,x,y,z)}
@@ -52,8 +63,13 @@ function addBuilding(x,z,w,d,h,tower=false){
   const yy=tower?1.7+floor*(h-2.2)/floors:1.55;
   for(let side of [-1,1]){
    const wx=x+side*w*.24;
-   box(world,Math.max(.7,w*.13),tower?1.05:.75,.055,palette.metal,wx,yy,z+d/2+.225);
-   box(world,.055,tower?1.05:.75,Math.max(.7,d*.13),palette.metal,x+w/2+.225,yy,z+side*d*.24);
+   const ww=Math.max(.85,w*(tower?.19:.16)),wh=tower?1.65:1.05;
+   box(world,ww+.12,wh+.12,.08,frameMat,wx,yy,z+d/2+.23);
+   box(world,ww,wh,.06,glass,wx,yy,z+d/2+.28);
+   box(world,.045,wh,.07,frameMat,wx,yy,z+d/2+.32);
+   const wz=z+side*d*.24,dw=Math.max(.85,d*.19);
+   box(world,.08,wh+.12,dw+.12,frameMat,x+w/2+.23,yy,wz);
+   box(world,.06,wh,dw,glass,x+w/2+.28,yy,wz);
   }
   if(tower&&floor>0)box(world,w+.08,.12,d+.08,palette.metal,x,yy+1.1,z);
  }
@@ -103,8 +119,10 @@ function makeTerrain(arena){
    let a=rnd(0,6.28),r=rnd(35,390),x=Math.cos(a)*r,z=Math.sin(a)*r;
    if(blocks.some(b=>Math.hypot(b.x-x,b.z-z)<6))continue;
    let tr=group(world,x,0,z);
-   mesh(new T.CylinderGeometry(.16,.27,2.7,7),palette.wood,tr,0,1.35,0);
-   mesh(new T.ConeGeometry(1.3,3,8),palette.leaf,tr,0,3.2,0);
+   mesh(new T.CylinderGeometry(.12,.25,3.1,9),barkMat,tr,0,1.55,0);
+   const crown=mesh(new T.IcosahedronGeometry(rnd(1.25,1.65),1),foliageMats[i%3],tr,0,3.35,0);crown.scale.set(.9,1.22,.95);
+   for(let j=0;j<3;j++){const a=j*2.094+i;const b=mesh(new T.IcosahedronGeometry(.85,1),foliageMats[(i+j)%3],tr,Math.cos(a)*.8,2.9+rnd(0,.65),Math.sin(a)*.8);b.scale.set(1,1.1,.85)}
+   
    blocks.push({x,z,w:.4,d:.4,yMin:0,yMax:4.7});
   }
   const bushMats=[mat(0x536d3d),mat(0x657b43),mat(0x405b36)];
@@ -128,7 +146,9 @@ function makeTerrain(arena){
 }
 
 function decorateTerrain(){
- const rockmat=mat(0x77796e),asphalt=mat(0x55595b);
+ const rockmat=mat(0x77796e),asphalt=mat(0x55595b);asphalt.map=texture('#535658','sand');asphalt.color.set(0xffffff);
+ const grassGeo=new T.PlaneGeometry(.17,.45);const grassMat=new T.MeshStandardMaterial({color:0x667947,side:T.DoubleSide,roughness:1});const grassMesh=new T.InstancedMesh(grassGeo,grassMat,6500);const dummy=new T.Object3D();
+ for(let i=0;i<6500;i++){const a=rnd(0,6.28),r=Math.sqrt(Math.random())*395,x=Math.cos(a)*r,z=Math.sin(a)*r;dummy.position.set(x,.17,z);dummy.rotation.set(rnd(-.3,.3),a,0);dummy.scale.set(rnd(.6,1.6),rnd(.5,1.5),1);if(Math.abs(z)<3.3)dummy.scale.set(0,0,0);dummy.updateMatrix();grassMesh.setMatrixAt(i,dummy.matrix)}world.add(grassMesh);
  for(let i=0;i<55;i++){let a=rnd(0,6.28),r=rnd(45,390),x=Math.cos(a)*r,z=Math.sin(a)*r;if(blocks.some(b=>Math.hypot(b.x-x,b.z-z)<9))continue;let rock=mesh(new T.DodecahedronGeometry(rnd(.6,2),0),rockmat,world,x,.4,z);rock.scale.set(1.4,.65,1);rock.rotation.y=a;}
  for(let i=-320;i<320;i+=8){if(blocks.some(b=>Math.abs(b.x-i)<8&&Math.abs(b.z)<7))continue;box(world,8,.035,5.5,asphalt,i,.021,0);box(world,2.5,.04,.12,palette.sand,i,.045,0);}
 }
@@ -140,6 +160,7 @@ const operatorLooks=[
 {shirt:mat(0x29292d),armor:mat(0x191b21),pants:mat(0x292a30),helmet:mat(0x17191e),gear:mat(0x111419),trim:mat(0x8c3540),mask:mat(0x202127),glove:mat(0x15161a)},
 {shirt:mat(0x656b74),armor:mat(0x414753),pants:mat(0x424752),helmet:mat(0x555d68),gear:mat(0x2b3039),trim:mat(0x8b7b9d),mask:mat(0x454b55),glove:mat(0x252a32)}
 ];
+for(const look of operatorLooks){for(const key of ['shirt','pants','helmet']){look[key].map=camo;look[key].roughness=.94;look[key].color.lerp(new T.Color(0xffffff),.35)}}
 function makeHuman(x,z,enemy=false){let look=enemy?operatorLooks[Math.floor(Math.random()*operatorLooks.length)]:operatorLooks[0];let root=group(world,x,0,z),body=group(root,0,.96,0),torso=group(body);mesh(new T.CapsuleGeometry(.29,.48,6,12),look.shirt,torso,0,.3,0);
 /* layered tactical vest and chest rig */
 mesh(new T.CapsuleGeometry(.305,.38,5,10),look.armor,torso,0,.30,.105);
@@ -245,7 +266,7 @@ for(let b of bots){if(b.dead)continue;let d=p.root.position.clone().sub(b.root.p
 function render(dt){if(player&&state!=='idle'){let target,desired;if(state==='plane'){target=plane.position.clone();desired=target.clone().add(V(-12,7,17))}else{target=player.root.position.clone().add(V(0,1.25,0));let distance=held.aim?3.5:6.6;desired=target.clone().add(V(-Math.sin(yaw)*distance,2.3+pitch*4,-Math.cos(yaw)*distance));if(state==='freefall'||state==='chute')desired.y+=1.2}
 camPos.lerp(desired,1-Math.exp(-dt*12));camera.position.copy(camPos);camera.lookAt(target.clone().add(V(Math.sin(yaw)*2,-pitch*1.2,Math.cos(yaw)*2)));camera.fov=mix(camera.fov,held.aim?47:64,Math.min(1,dt*8));camera.updateProjectionMatrix();sun.position.copy(target).add(V(-25,50,20));sun.target.position.copy(target)}
 else{camera.position.set(13,10,18);camera.lookAt(0,0,0)}
-for(let q of tracers){q.t-=dt;if(q.t<=0){world.remove(q.line);q.line.geometry.dispose();q.line.material.dispose()}}tracers=tracers.filter(q=>q.t>0);renderer.render(scene,camera);
+for(let q of tracers){q.t-=dt;if(q.t<=0){world.remove(q.line);q.line.geometry.dispose();q.line.material.dispose()}}tracers=tracers.filter(q=>q.t>0);waterTex.offset.x=(waterTex.offset.x+dt*.008)%1;waterTex.offset.y=(waterTex.offset.y+dt*.004)%1;renderer.render(scene,camera);
 if(player&&state!=='idle'){$('status').textContent=state==='plane'?'运输机 · 按空格跳伞':state==='freefall'?'自由落体 · 再按空格开伞':state==='chute'?'降落伞 · 控制落点':mode==='arena'?'近战竞技 · 对手 '+Math.ceil(bots[0]?.hp||0):'超大型海岛 · 剩余 '+(bots.filter(b=>!b.dead).length+(!player.dead?1:0));$('stats').textContent='生命 '+Math.ceil(player.hp)+' | '+weapons[selected].name+(selected===2?'':' '+player.ammo+'/'+weapons[selected].mag);let map=$('map').getContext('2d');map.fillStyle='#426c80';map.fillRect(0,0,120,120);map.fillStyle='#839d6b';map.beginPath();map.arc(60,60,55,0,7);map.fill();let scale=mode==='arena'?2.9:(55/BATTLE_LIMIT);map.strokeStyle='#e7e9d8';map.beginPath();map.arc(60,60,(mode==='arena'?18:zone)*scale,0,7);map.stroke();for(let b of bots)if(!b.dead){map.fillStyle='#b35a45';map.fillRect(60+b.root.position.x*scale-1,60+b.root.position.z*scale-1,3,3)}map.fillStyle='#fff0a3';let p=state==='plane'?plane.position:player.root.position;map.fillRect(60+p.x*scale-2,60+p.z*scale-2,5,5)}
 if(feedbackTime>0){feedbackTime-=dt;if(feedbackTime<=0)$('feedback').textContent=''}}
 const keyMap={' ':'jump',j:'attack',f:'guard',r:'reload',c:'crouch',z:'prone',e:'pick',q:'swap',Escape:'exit',Shift:'aim'};addEventListener('keydown',e=>{let k=keyMap[e.key]||keyMap[e.key.toLowerCase()]||e.key.toLowerCase();if(['w','a','s','d','jump','attack','guard','reload','crouch','prone','pick','swap','exit','aim'].includes(k)){e.preventDefault();if(!held[k])action(k);held[k]=true}});addEventListener('keyup',e=>{held[keyMap[e.key]||keyMap[e.key.toLowerCase()]||e.key.toLowerCase()]=false});addEventListener('blur',()=>held={});
