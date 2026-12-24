@@ -5,7 +5,7 @@
 const $=id=>document.getElementById(id);
 let T;try{T=await import('https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js')}catch(e){$('loading').textContent='3D引擎加载失败，请检查网络或返回旧版。';throw e}
 const scene=new T.Scene();scene.background=new T.Color(0x9ccbdc);scene.fog=new T.Fog(0x9ccbdc,95,330);
-const camera=new T.PerspectiveCamera(64,innerWidth/innerHeight,.1,600);
+const camera=new T.PerspectiveCamera(64,innerWidth/innerHeight,.1,1400);
 let renderer;try{renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'})}catch(e){$('loading').textContent='设备无法启动 WebGL，请返回旧版。';throw e}
 renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;$('stage').append(renderer.domElement);
 scene.add(new T.HemisphereLight(0xc9e0ff,0x77705a,1.35));const sun=new T.DirectionalLight(0xffe5bd,3.0);sun.position.set(-35,70,25);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-40,right:40,top:40,bottom:-40,near:1,far:150});scene.add(sun,sun.target);
@@ -273,7 +273,7 @@ box(gun,.055,.11,.075,palette.dark,0,.115,.18);
 let knife=group(arms[1].hand,0,0,.05);box(knife,.10,.10,.18,palette.wood,0,0,.07);mesh(new T.CylinderGeometry(0,.085,.57,4),palette.blade,knife,0,0,.39).rotation.x=Math.PI/2;
 let chute=group(root,0,3.5,0);let canopy=mesh(new T.SphereGeometry(2.15,20,10,0,Math.PI*2,0,Math.PI*.52),mat(enemy?0xb5a179:0xe9a957),chute);canopy.scale.y=.57;for(let i=0;i<8;i++){let a=i*Math.PI/4;let line=new T.Line(new T.BufferGeometry().setFromPoints([V(Math.cos(a)*2.1,0,Math.sin(a)*2.1),V(0,-2.25,0)]),new T.LineBasicMaterial({color:0xe8ddd0}));chute.add(line)}chute.visible=false;
 return {root,body,torso,head,legs,arms,gun,knife,chute,hp:enemy?100:400,enemy,vy:0,velocity:V(),step:0,attack:0,cd:0,hit:0,guard:false,ground:true,weapon:0,ammo:30,reserve:Infinity,reload:0,knock:V(),dead:false,face:0}}
-function makePlane(){let p=group(world,-380,70,0);let hull=mesh(new T.CapsuleGeometry(1.1,6.3,6,14),palette.metal,p);hull.rotation.z=Math.PI/2;box(p,2,0.22,15,palette.metal);box(p,.8,.17,5,palette.metal,-3.3,.28,0);box(p,.6,2.2,.18,palette.metal,-3.4,1.1,0);for(let side of [-1,1]){let e=mesh(new T.CylinderGeometry(.42,.42,1.9,12),palette.dark,p,.4,-.23,side*3.4);e.rotation.z=Math.PI/2}return p}
+function makePlane(){let p=group(world,-380,400,0);let hull=mesh(new T.CapsuleGeometry(1.1,6.3,6,14),palette.metal,p);hull.rotation.z=Math.PI/2;box(p,2,0.22,15,palette.metal);box(p,.8,.17,5,palette.metal,-3.3,.28,0);box(p,.6,2.2,.18,palette.metal,-3.4,1.1,0);for(let side of [-1,1]){let e=mesh(new T.CylinderGeometry(.42,.42,1.9,12),palette.dark,p,.4,-.23,side*3.4);e.rotation.z=Math.PI/2}p.scale.set(1.8,1.6,2.1);return p}
 function free(x,z,y=0){
  let limit=mode==='arena'?18:BATTLE_LIMIT;
  return Math.hypot(x,z)<limit&&!blocks.some(b=>Math.abs(x-b.x)<b.w&&Math.abs(z-b.z)<b.d&&(y+1.75>(b.yMin??0))&&y<(b.yMax??Infinity));
@@ -325,7 +325,7 @@ if(state==='freefall'||state==='chute'){
  const oldY=p.root.position.y;
  const nx=p.root.position.x+dx*dt*(state==='chute'?6:12),nz=p.root.position.z+dz*dt*(state==='chute'?6:12);
  if(free(nx,nz,p.root.position.y)){p.root.position.x=nx;p.root.position.z=nz}
- if(state==='freefall')p.vy=Math.max(-20,p.vy-dt*9);else p.vy=mix(p.vy,-4.2,dt*3);
+ if(state==='freefall')p.vy=Math.max(-55,p.vy-dt*18);else p.vy=mix(p.vy,-4.2,dt*3);
  p.root.position.y+=p.vy*dt;if(p.root.position.y<12&&state==='freefall')jump();
  const floor=surfaceAt(p.root.position.x,p.root.position.z,oldY);
  if(p.root.position.y<=floor&&oldY>=floor){
@@ -337,7 +337,7 @@ if(driving){driveVehicle(dt,forward,side)}else{let speed=stance===1?3:stance===2
 if(mode==='battle'){zone=Math.max(35,385-Math.max(0,clock-45)*.8);zoneMesh.scale.setScalar(zone);if(Math.hypot(p.root.position.x,p.root.position.z)>zone){p.hp=Math.max(0,p.hp-5*dt);if(!p.hp)finish(false)}}
 for(let b of bots){if(b.dead)continue;let d=p.root.position.clone().sub(b.root.position);d.y=0;let len=d.length();b.face=Math.atan2(d.x,d.z);b.guard=mode==='arena'&&b.attack===0&&Math.sin(clock*1.8)>.8;let near=mode==='arena'?2.15:18;let move=len>near&&(mode==='arena'||len<65);if(move){d.normalize();walk(b,d.x*dt*(mode==='arena'?3.4:2.5),d.z*dt*(mode==='arena'?3.4:2.5))}physics(b,dt);if(len<near+.6&&!b.guard&&clock>(mode==='arena'?.65:3)&&b.cd<=0){shoot(b);if(mode!=='arena')b.cd+=rnd(.8,2)}animate(b,dt,move);if(state==='end')break}
 }
-function render(dt){if(player&&state!=='idle'){let target,desired;if(state==='plane'){target=plane.position.clone();desired=target.clone().add(V(-12,7,17))}else{target=player.root.position.clone().add(V(0,1.25,0));let distance=driving?9:held.aim?3.5:6.6;desired=target.clone().add(V(-Math.sin(yaw)*distance,2.3+pitch*4,-Math.cos(yaw)*distance));if(state==='freefall'||state==='chute')desired.y+=1.2}
+function render(dt){if(player){const aerial=state==='plane'||state==='freefall'||state==='chute';scene.fog.near=aerial?420:95;scene.fog.far=aerial?1250:330;}if(player&&state!=='idle'){let target,desired;if(state==='plane'){target=plane.position.clone();desired=target.clone().add(V(-27,15,35))}else{target=player.root.position.clone().add(V(0,1.25,0));let distance=driving?9:held.aim?3.5:6.6;desired=target.clone().add(V(-Math.sin(yaw)*distance,2.3+pitch*4,-Math.cos(yaw)*distance));if(state==='freefall'||state==='chute')desired.y+=1.2}
 camPos.lerp(desired,1-Math.exp(-dt*12));camera.position.copy(camPos);camera.lookAt(target.clone().add(V(Math.sin(yaw)*2,-pitch*1.2,Math.cos(yaw)*2)));camera.fov=mix(camera.fov,held.aim?47:64,Math.min(1,dt*8));camera.updateProjectionMatrix();sun.position.copy(target).add(V(-25,50,20));sun.target.position.copy(target)}
 else{camera.position.set(13,10,18);camera.lookAt(0,0,0)}
 for(let q of tracers){q.t-=dt;if(q.t<=0){world.remove(q.line);q.line.geometry.dispose();q.line.material.dispose()}}tracers=tracers.filter(q=>q.t>0);waterTex.offset.x=(waterTex.offset.x+dt*.008)%1;waterTex.offset.y=(waterTex.offset.y+dt*.004)%1;renderer.render(scene,camera);
